@@ -15,3 +15,4 @@ const fmt = (opts: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' });
 
 export const formatDate = (d: Date) => fmt({ day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+export const formatMonth = (d: Date) => fmt({ month: 'short', year: 'numeric' }).format(d);

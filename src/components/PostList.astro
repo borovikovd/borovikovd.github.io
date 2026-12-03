@@ -1,29 +1,24 @@
 ---
-import Glyph from './Glyph.astro';
-import { readingTime, type Post } from '../lib/posts';
+import { formatMonth, readingTime, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
-  /** Total number of posts; lemmas are numbered oldest-first. */
-  total: number;
 }
 
-const { posts, total } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 <ol class="post-list">
   {
-    posts.map((post, i) => (
+    posts.map((post) => (
       <li>
         <a href={`/posts/${post.id}/`}>
-          <Glyph n={total - i} />
-          <span>
-            <span class="mono meta">
-              Lemma {total - i} · {post.data.date.getUTCFullYear()} · {readingTime(post.body)} min
-            </span>
+          <time class="mono" datetime={post.data.date.toISOString()}>{formatMonth(post.data.date)}</time>
+          <span class="body">
             <span class="title display">{post.data.title}</span>
             {post.data.summary && <span class="summary">{post.data.summary}</span>}
           </span>
+          <span class="mono read">{readingTime(post.body)} min</span>
         </a>
       </li>
     ))
@@ -31,17 +26,25 @@ const { posts, total } = Astro.props;
 </ol>
 
 <style>
-  .post-list { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
-  li + li { margin-top: 1.4rem; }
+  .post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  li { border-bottom: 1px solid var(--rule); }
   a {
     display: grid;
-    grid-template-columns: 1.05rem 1fr;
-    gap: 0 1rem;
+    grid-template-columns: 6.5rem 1fr auto;
+    gap: 0 1.5rem;
+    align-items: baseline;
+    padding-block: 1.15rem;
     text-decoration: none;
   }
-  a :global(.glyph) { margin-top: 0.15rem; }
-  .meta { display: block; color: var(--muted); }
-  .title { display: block; margin-top: 0.3rem; font-size: 1.75rem; line-height: 1.05; }
-  a:hover .title { color: var(--red); }
-  .summary { display: block; margin-top: 0.3rem; font-style: italic; color: var(--muted); font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
+  time, .read { color: var(--muted); }
+  .title { display: block; font-size: 1.7rem; line-height: 1.1; transition: color 120ms; }
+  a:hover .title { color: var(--accent); }
+  .summary { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+
+  @container (max-width: 34rem) {
+    a { grid-template-columns: 1fr auto; row-gap: 0.4rem; }
+    time { grid-row: 1; }
+    .read { grid-row: 1; grid-column: 2; }
+    .body { grid-column: 1 / -1; }
+  }
 </style>

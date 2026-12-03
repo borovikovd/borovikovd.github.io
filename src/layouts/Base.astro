@@ -6,9 +6,11 @@ interface Props {
   title?: string;
   description?: string;
   article?: { published: Date };
+  /** The home page shows the name as its headline, so the header drops it. */
+  home?: boolean;
 }
 
-const { title, description = SITE.description, article } = Astro.props;
+const { title, description = SITE.description, article, home = false } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE.title}` : `${SITE.title} — ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
@@ -43,10 +45,9 @@ const year = new Date().getFullYear();
   <body>
     <header class="wrap">
       <div class="site-header">
-        <a href="/" class="wordmark display">Denis Borovikov</a>
+        {home ? <span /> : <a href="/" class="wordmark display">Denis Borovikov</a>}
         <nav aria-label="Main" class="mono">
           <a href="/posts/">Writing</a>
-          <a href="/rss.xml">RSS</a>
           <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
               <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -63,10 +64,10 @@ const year = new Date().getFullYear();
 
     <footer class="wrap">
       <div class="site-footer mono">
-        <span>Q.E.D.</span>
+        <span>© {year} Denis Borovikov</span>
         <ul>
           {LINKS.map((l) => <li><a href={l.href} rel="me">{l.label}</a></li>)}
-          <li>© {year} Denis Borovikov</li>
+          <li><a href="/rss.xml">RSS</a></li>
         </ul>
       </div>
     </footer>
@@ -92,9 +93,9 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 1rem;
     padding-block: 1.25rem 1.1rem;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
   }
-  .wordmark { font-size: 1.5rem; text-decoration: none; }
+  .wordmark { font-size: 1.55rem; text-decoration: none; }
   nav { display: flex; align-items: center; gap: 2rem; }
   nav a { text-decoration: none; }
   #theme-toggle {
@@ -109,7 +110,7 @@ const year = new Date().getFullYear();
     color: inherit;
     cursor: pointer;
   }
-  #theme-toggle:hover { color: var(--red); }
+  #theme-toggle:hover { color: var(--accent); }
 
   main { flex: 1; }
 
@@ -120,7 +121,7 @@ const year = new Date().getFullYear();
     gap: 0.75rem 1.5rem;
     margin-top: 3rem;
     padding-block: 1.1rem 1.75rem;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
     color: var(--muted);
   }
   .site-footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }

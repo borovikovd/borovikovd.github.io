@@ -6,18 +6,18 @@ import { getPosts } from '../../lib/posts';
 const posts = await getPosts();
 ---
 
-<Base title="Lemmata" description="Writing by Denis Borovikov.">
+<Base title="Writing" description="Writing by Denis Borovikov.">
   <header class="intro">
-    <p class="mono kicker">Writing</p>
-    <h1 class="display">Lemmata</h1>
-    <p class="mono count">∴ {posts.length} proofs · <a href="/rss.xml">RSS</a></p>
+    <h1 class="display">Writing</h1>
+    <p class="mono count">{posts.length} essays · <a href="/rss.xml">RSS</a></p>
   </header>
-  <PostList posts={posts} total={posts.length} />
+  <div class="list"><PostList posts={posts} /></div>
 </Base>
 
 <style>
-  .intro { padding-block: clamp(1.5rem, 5vw, 3rem) 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-  .kicker { margin: 0; color: var(--red); }
-  h1 { margin: 0.5rem 0 0; font-size: clamp(2.75rem, 6vw, 4rem); }
+  .intro { padding-block: clamp(2rem, 6vw, 4rem) 2rem; }
+  h1 { margin: 0; font-size: clamp(3rem, 6vw, 4.5rem); }
   .count { margin: 0.9rem 0 0; color: var(--muted); }
+  .count a { text-decoration: none; }
+  .list { container-type: inline-size; max-width: 52rem; }
 </style>

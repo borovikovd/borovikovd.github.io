@@ -5,18 +5,16 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
 
-/* Palette after Oliver Byrne's 1847 colour edition of Euclid. */
+/* Near-monochrome: paper, ink, one accent. */
 :root {
   color-scheme: light dark;
 
-  --bg: light-dark(#f6f1e6, #12110f);
-  --surface: light-dark(#ece5d5, #1d1b18);
-  --ink: light-dark(#171614, #ece6d8);
-  --muted: light-dark(#6a645a, #9d968a);
-  --rule: light-dark(#dcd4c4, #2f2c27);
-  --red: light-dark(#c8352a, #f0604f);
-  --blue: light-dark(#1f4f9c, #7aa2ea);
-  --yellow: light-dark(#eeb21f, #f2c14e);
+  --bg: light-dark(#f4f1ea, #111110);
+  --surface: light-dark(#e9e5dc, #1c1b19);
+  --ink: light-dark(#141413, #ecebe6);
+  --muted: light-dark(#6b6962, #8f8d86);
+  --rule: light-dark(#d9d5cb, #2a2926);
+  --accent: light-dark(#b3431f, #e8825a);
 
   --display: 'Instrument Serif', Georgia, serif;
   --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -51,7 +49,7 @@ body {
   font-optical-sizing: auto;
 }
 
-::selection { background: color-mix(in srgb, var(--yellow) 45%, transparent); }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 a {
   color: inherit;
@@ -60,9 +58,9 @@ a {
   text-underline-offset: 0.2em;
   transition: color 120ms, text-decoration-color 120ms;
 }
-a:hover { color: var(--red); }
+a:hover { color: var(--accent); }
 
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 img { max-width: 100%; height: auto; }
 
@@ -84,18 +82,8 @@ img { max-width: 100%; height: auto; }
 .display {
   font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: 1;
-}
-
-/* The tombstone: end of proof. */
-.qed {
-  display: inline-block;
-  width: 0.32em;
-  height: 0.32em;
-  margin-left: 0.18em;
-  background: var(--ink);
-  vertical-align: 0.06em;
 }
 
 /* Long-form text */
@@ -119,13 +107,13 @@ img { max-width: 100%; height: auto; }
 .prose h2 + *, .prose h3 + * { margin-top: 0.55em; }
 .prose ul, .prose ol { padding-left: 1.25em; }
 .prose li + li { margin-top: 0.4em; }
-.prose ul li::marker { color: var(--red); }
-.prose ol li::marker { font-family: var(--mono); font-size: 0.8em; color: var(--red); }
+.prose ul li::marker { color: var(--muted); }
+.prose ol li::marker { font-family: var(--mono); font-size: 0.8em; color: var(--muted); }
 .prose strong { font-weight: 650; }
 .prose blockquote {
   margin-inline: 0;
   padding-left: 1.25em;
-  border-left: 3px solid var(--blue);
+  border-left: 2px solid var(--ink);
   font-style: italic;
   color: var(--muted);
 }

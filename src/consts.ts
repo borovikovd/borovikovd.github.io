@@ -1,12 +1,12 @@
 export const SITE = {
   title: 'Denis Borovikov',
-  role: 'Staff Engineer',
+  role: 'Staff Software Engineer',
   description:
-    'Staff Engineer researching how to build software with AI that’s secure, robust and reliable at scale.',
+    'Staff Software Engineer. Building reliable, secure systems with AI.',
 };
 
 export const LINKS = [
   { label: 'GitHub', handle: 'borovikovd', href: 'https://github.com/borovikovd' },
   { label: 'LinkedIn', handle: 'denis-bv', href: 'https://www.linkedin.com/in/denis-bv/' },
-  { label: 'X / Twitter', handle: '@denbvk', href: 'https://x.com/denbvk' },
+  { label: 'X', handle: '@denbvk', href: 'https://x.com/denbvk' },
 ];
